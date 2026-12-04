@@ -31,6 +31,25 @@ public class HalalPlatter implements OrderItem {
         toppings.add(topping);
     }
 
+    public void removeTopping(String name) {
+        for (Topping topping : toppings) {
+            if (topping.getName().equalsIgnoreCase(name)) {
+                toppings.remove(topping);
+                break;
+            }
+        }
+    }
+
+    public boolean hasTopping(String name) {
+        for (Topping topping : toppings) {
+            if (topping.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     @Override
     public double getPrice() {
         double price = 0;
@@ -59,7 +78,7 @@ public class HalalPlatter implements OrderItem {
             description += " with extra rice";
         }
         for (Topping topping : toppings) {
-            description += "\n -" + topping.getName();
+            description += "\n - " + topping.getName();
         }
         return description;
     }

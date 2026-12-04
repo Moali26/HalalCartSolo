@@ -19,27 +19,30 @@ public class Topping {
         double price = 0;
 
         switch (category.toLowerCase()) {
+
             case "meat":
                 switch (size.toLowerCase()) {
-
                     case "small":
-                        price = 1.00;
                         if (extra) {
-                            price += 0.50;
+                            price = 0.50;
+                        } else {
+                            price = 1.00;
                         }
                         break;
 
                     case "medium":
-                        price = 2.00;
                         if (extra) {
-                            price += 1.00;
+                            price = 1.00;
+                        } else {
+                            price = 2.00;
                         }
                         break;
 
                     case "large":
-                        price = 3.00;
                         if (extra) {
-                            price += 1.50;
+                            price = 1.50;
+                        } else {
+                            price = 3.00;
                         }
                         break;
                 }
@@ -49,26 +52,31 @@ public class Topping {
             case "premium":
                 switch (size.toLowerCase()) {
                     case "small":
-                        price = 0.75;
                         if (extra) {
-                            price += 0.30;
+                            price = 0.30;
+                        } else {
+                            price = 0.75;
+                        }
+                        break;
 
-                        }
-                        break;
                     case "medium":
-                        price = 1.50;
                         if (extra) {
-                            price += 0.60;
+                            price = 0.60;
+                        } else {
+                            price = 1.50;
                         }
                         break;
+
                     case "large":
-                        price = 2.25;
                         if (extra) {
-                            price += 0.90;
+                            price = 0.90;
+                        } else {
+                            price = 2.25;
                         }
                         break;
                 }
                 break;
+
 
             default:
                 price = 0;
