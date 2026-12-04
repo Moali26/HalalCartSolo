@@ -64,7 +64,8 @@ public class UserInterface {
                     addSide(order);
                     break;
                 case 4:
-                    ordering = !checkout(order);
+                    checkout(order);
+                    ordering = false;
                     break;
                 case 5:
                     addFamousPlate(order);
@@ -279,7 +280,7 @@ public class UserInterface {
 
         System.out.println();
         System.out.println("1 - Confirm Order");
-        System.out.println("0 - Return to Order");
+        System.out.println("0 - Cancel Order");
         System.out.print("Enter your choice: ");
 
         int choice = scanner.nextInt();
@@ -290,7 +291,7 @@ public class UserInterface {
             return true;
         }
 
-        System.out.println("Returning to order.");
+        System.out.println("Order cancelled. Returning to home.");
         return false;
     }
 
